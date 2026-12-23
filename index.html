@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainable Excellence Program #3 | The productivity loop</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#191918; --mut:#6b6a64; --line:#e5e3da; --soft:#efede6;
+  --purple:#534AB7; --purple-bg:#EEEDFE; --purple-dk:#3C3489;
+  --teal:#0F6E56; --teal-bg:#E1F5EE; --teal-dk:#085041;
+  --coral:#B3471F; --coral-bg:#FAECE7; --coral-dk:#712B13;
+  --gray:#5F5E5A; --gray-bg:#F1EFE8; --gray-dk:#2C2C2A;
+  --amber:#854F0B; --amber-bg:#FAEEDA;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161614; --panel:#1f1f1d; --ink:#ecebe7; --mut:#a3a29a; --line:#34332f; --soft:#262623;
+    --purple:#A49DE8; --purple-bg:#2a2650; --purple-dk:#CECBF6;
+    --teal:#5DCAA5; --teal-bg:#0c3a2e; --teal-dk:#9FE1CB;
+    --coral:#F0997B; --coral-bg:#45200f; --coral-dk:#F5C4B3;
+    --gray:#B4B2A9; --gray-bg:#2e2e2a; --gray-dk:#D3D1C7;
+    --amber:#FAC775; --amber-bg:#3d2a08;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:0 0 250px;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 10px 16px}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:.5px}
+.brand b{font-size:15px;display:block;line-height:1.2}
+.brand span{font-size:11.5px;color:var(--mut)}
+#q{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;margin:4px 0 14px}
+#q:focus{outline:2px solid var(--purple);outline-offset:-1px;border-color:transparent}
+.navh{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);padding:10px 10px 5px}
+.nl{display:flex;align-items:center;gap:9px;padding:7.5px 10px;border-radius:8px;font-size:13.5px;color:var(--ink);margin:1px 0;cursor:pointer}
+.nl:hover{background:var(--soft)}
+.nl.on{background:var(--soft);font-weight:600}
+.nl .d{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.nl .n{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums;width:12px}
+.main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a:hover{color:var(--ink)}
+h1{font-size:clamp(18px,2.4vw,23px);font-weight:650;line-height:1.2;margin:0 0 10px;letter-spacing:-.2px}
+.progbig{font-size:clamp(28px,4vw,42px);font-weight:750;letter-spacing:-.8px;line-height:1.08;margin:0 0 18px;color:var(--ink)}
+.progbig span{color:var(--purple)}
+h2{font-size:19px;font-weight:650;margin:34px 0 12px}
+.lead{font-size:16px;color:var(--mut);max-width:760px;margin:0 0 26px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
+.hero{border-radius:16px;padding:26px 28px;margin:0 0 26px;border:1px solid var(--line)}
+.hero .kick{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.hero p{max-width:720px;margin:8px 0 0;font-size:15px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:15.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:6px 0;font-size:14px}
+.card li b{font-weight:600}
+.stcard{cursor:pointer;transition:transform .12s ease,border-color .12s ease;border-top:3px solid var(--line)}
+.stcard:hover{transform:translateY(-2px);border-color:var(--mut)}
+.stcard .num{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mut)}
+.stcard h3{font-size:16px;margin:4px 0 4px}
+.stcard p{margin:0 0 10px;font-size:13.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:11.5px;padding:3.5px 10px;border-radius:999px;background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.chip.kpi{background:var(--amber-bg);color:var(--amber);border-color:transparent;font-weight:600}
+.risk{border-left:3px solid var(--coral);background:var(--coral-bg);color:var(--coral-dk);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;margin:18px 0 0}
+.risk b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.pn{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.pn a{flex:1;min-width:230px;border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:var(--panel);display:block}
+.pn a:hover{border-color:var(--mut)}
+.pn .lab{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.pn .t{font-weight:600;font-size:14.5px;margin-top:2px}
+.pn .next{text-align:right}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.kv{display:flex;align-items:baseline;gap:8px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.unit{font-size:12.5px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;padding:2px 8px;border-radius:5px;background:var(--amber-bg);color:var(--amber);text-transform:uppercase}
+svg{width:100%;height:auto;display:block}
+.svgnode{cursor:pointer}
+.svgnode:hover rect{stroke-width:2.2}
+.lgL{height:24px;display:block}.lgD{height:24px;display:none}@media (prefers-color-scheme: dark){.lgL{display:none}.lgD{display:block}}
+.progtag{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--purple);margin:0 0 6px}
+.burger{display:none}
+.res a{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin:0 0 10px}
+.res a:hover{border-color:var(--mut)}
+.res .where{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+mark{background:var(--amber-bg);color:inherit;border-radius:3px;padding:0 2px}
+.fade{animation:f .22s ease}
+@keyframes f{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .side{position:fixed;z-index:30;transform:translateX(-100%);transition:transform .2s ease;height:100vh}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .burger{display:inline-flex;align-items:center;gap:8px;position:fixed;top:14px;left:14px;z-index:40;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+  .main{padding-top:70px}
+}
+</style>
+</head>
+<body>
+<button class="burger" onclick="document.querySelector('.side').classList.toggle('open')">☰ Menu</button>
+<div class="app">
+<aside class="side">
+  <div class="brand" style="flex-direction:column;align-items:flex-start;gap:8px"><img class="lgL" alt="Sidel" src="data:image/png;base64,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"><img class="lgD" alt="Sidel" src="data:image/png;base64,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"><div><b>Sustainable Excellence Program #3</b><span>Modularization and standardization · the productivity loop</span></div></div>
+  <input id="q" type="search" placeholder="Search… (Zenon, FIFO, Pulli)">
+  <div class="navh">Program</div>
+  <a class="nl" data-r="home" href="#/"><span class="d" style="background:var(--gray)"></span>Overview</a>
+  <a class="nl" data-r="score" href="#/scoreboard"><span class="d" style="background:var(--amber)"></span>Scoreboard</a>
+  <a class="nl" data-r="tl" href="#/timeline"><span class="d" style="background:var(--teal)"></span>18-month timeline</a>
+  <a class="nl" data-r="owners" href="#/owners"><span class="d" style="background:var(--gray)"></span>Owners and structure</a>
+  <div class="navh">The six stations</div>
+  <div id="stnav"></div>
+</aside>
+<main class="main" id="page"></main>
+</div>
+<script>
+const C={purple:{c:'var(--purple)',bg:'var(--purple-bg)',dk:'var(--purple-dk)',name:'Build the platform'},
+teal:{c:'var(--teal)',bg:'var(--teal-bg)',dk:'var(--teal-dk)',name:'Monetize it'},
+coral:{c:'var(--coral)',bg:'var(--coral-bg)',dk:'var(--coral-dk)',name:'Capture the productivity'}};
+
+const S=[
+{id:1,slug:'define-once',t:'Define once',tag:'MBSE, modules, frozen interfaces',col:'purple',own:'S. Lorange + discipline leads',
+ intro:'One definition per machine family from which everything derives: configuration, eBOM, electrical masters, generated code. The station the whole loop depends on.',
+ levers:[
+  {t:'Model the architecture (MBSE)',pts:['Pilots: <b>EvoBlow Next</b> and <b>Evofill PET Next</b>, in the 2027 One Config scope.','One configuration model per family; the model sits upstream of CAD, not beside it.','Acceptance test: a configuration choice in the model propagates to the BOM with no human re-entry.','Deliverable is one reusable method, not two models; rollout family by family after the pilots.']},
+  {t:'Freeze the interfaces',pts:['Module boundaries per family: mechanical envelope, electrical connections, software contract.','Interface change is a governed event; change inside a module is free.','Electrical reusable masters with late instantiation are this rule applied to one discipline; extend to all three streams.','Expected effect: ECO mix shifts away from cross-boundary changes during 2027, visible in the weekly ECO reason trends.','An <b>industrialization file</b> is frozen with each interface: assembly sequence, boundary tolerances, module-level test spec, packaging. IE and key assembly suppliers at the table when the boundary is drawn, not after.','Rule: an interface is not frozen until the module is buildable and testable at module level (DFA/DFM gate in the sign-off).']},
+  {t:'Assign design ownership',pts:['Two levels: a <b>platform owner</b> per machine family, accountable for the architecture, the module plan and the reuse promise end to end; module owners below, one per module, with authority to refuse variants (the palletizer case made the gap visible).','The platform owner arbitrates between module owners and signs off every interface change; without this role, frozen interfaces have no judge.','Rule owners for configuration logic, per the One Config governance scope, report into the platform owner for their family.','Ownership assigned across sites through the discipline leads, never per site.']},
+  {t:'One taxonomy, systems to parts',pts:['Four levels: <b>Systems</b> (complete lines), <b>Sub-systems</b> (machines), <b>Modules</b> (frozen-interface units), <b>Parts</b> (SAP materials, one ID).','Four consumers read the same backbone: One Config, PLM and CAD (3.3), SAP ECC6, KM and AI agents.','Derive it from running work (MBSE pilots, config map, KM backbone); no ontology project.','Sequencing rule: taxonomy signed off for a family before its config-map sprint starts.','Candidate integration brief for Matteo Pulli; content Lorange, PLM encoding Porcari, knowledge side Ollari aligned with Nistor.']}],
+ ind:['Modules with frozen interfaces','Families under a model','Interface change requests','Naming collisions per month'],
+ risk:'MBSE drifting into a tool deployment. If a report says "MBSE maturity level" instead of "interfaces frozen", the drift has started.'},
+{id:2,slug:'clean-portfolio',t:'Clean the portfolio',tag:'Prune, complete ranges, standard parts',col:'purple',own:'S. Lorange + Product Management',
+ intro:'Reuse of a polluted portfolio is reuse of waste. Prune before you configure.',
+ levers:[
+  {t:'Prune the never-sold',pts:['FIFO retirement rule called for at the 4 Nov SteerCo: a variant in, a variant out.','Kill list per family: variants with no order in N years, retired with PM sign-off.','Measured pipeline of retirements, reported quarterly, not a one-off purge.']},
+  {t:'Complete the ranges',pts:['Close the range gaps that force ETO: a recurring uncovered ask is a product decision, not an engineering exception.','Range roadmap per family, jointly owned with PM, synchronized with the 3-year plan cycle (Codega).']},
+  {t:'Standardize the components',pts:['Standard commercial components with Sourcing (Picca); delivery on plan for end 2026.','Preferred parts list enforced at design time, not caught at purchasing time.','Sourcing escalation path when suppliers constrain standardization (escalation done, Nov).','Every retired variant consolidates volume on surviving modules: the basis for <b>frame agreements per module family</b> with key suppliers (Picca), replacing quote-per-order.','Make-or-buy re-asked at <b>module level</b>: strategic modules kept (IP), qualified module suppliers for the rest, dual sourcing where critical.']},
+  {t:'Converge the legacy data',pts:['Config-map cleanup, ZPS to ZTP, as the forcing function to find and kill duplicates.','Obsolete BOMs archived, not migrated, during the PLM moves (SLS migration window, Jan-Feb).']}],
+ ind:['Variants retired per quarter','Catalog coverage of tenders','Standard component penetration'],
+ risk:'Purge theater: retiring variants nobody ordered anyway while the real duplicates survive because a site defends them.'},
+{id:3,slug:'configure-offer',t:'Configure the offer',tag:'One Config backbone, three streams',col:'teal',own:'S. Lorange + M. Porcari (data)',
+ intro:'The backbone that turns a clean, defined portfolio into a quotable, buildable offer: SmartQuote, Configit, One Touch, config map, eBOM, P-BOM in SAP ECC6.',
+ levers:[
+  {t:'One Config backbone',pts:['End-to-end: <b>SmartQuote</b> → <b>Configit</b> → <b>One Touch</b> → <b>config map</b> → <b>eBOM</b> → <b>P-BOM (SAP ECC6)</b>.','2027 scope: one config model per family, cost object and eBuild, governance aligning portfolios and rule owners, config-map export test.','Configit and SmartQuote licensing and architecture decisions live here.','To be set up as a real project with plan and owner (17 Dec SteerCo direction).','Supplier-facing test: a configured order generates the <b>supplier build package per module</b> (P-BOM, assembly instructions, kit list) with no engineer re-drawing.','Late configuration at the supplier: common core stocked, variant instantiated late; shorter lead time, less working capital.']},
+  {t:'Mechanical stream, from-to',pts:['From: per-order design, site-specific variants, manual BOMs.','To (2027-28): configured family models, variants generated inside frozen modules, eBOM derived.']},
+  {t:'Electrical stream, from-to',pts:['From: per-project electrical design, copy-paste-modify schematics.','To: reusable masters, late instantiation, gap analysis closing the non-reusable share.']},
+  {t:'HMI and PLC stream, from-to',pts:['From: Movicon-based HMI, hand-written per-order PLC code.','To: Zenon platform (qualification Mar-Apr 2027), modular SCL blocks, code generated from configuration.','Business case (Gatti, Rocco): ~2.45M euro/yr gross capacity effect, 3.3M implementation, ~2.4M/yr mature benefits, break-even 2032, NPV ~3.8M at 10%.']}],
+ ind:['% quotes fully configured','Families live in config map','Auto-generated eBOM share','Zenon qualification gates'],
+ risk:'Backbone built on unfinished definitions: Configit modelers inventing structure under deadline pressure because taxonomy or interfaces were not ready.'},
+{id:4,slug:'sell-standard',t:'Sell what we have',tag:'Adoption, PM and Sales pull',col:'teal',own:'Product Management (Priante or Durand) + Sales',
+ intro:'The step everyone forgets because it is not an engineering step. The 100% adoption ambition is a commercial behavior change; this station cannot be engineering-owned and credible.',
+ levers:[
+  {t:'Complete the offer (sellable catalog)',pts:['Ranges completed and options defined as configurable choices, not "to be studied".','Config map published so a seller sees what exists.','Test: 80% of an incoming tender answerable from the catalog.']},
+  {t:'Quote the standard',pts:['SmartQuote guardrails: configured options first, free text visibly discouraged.','Make the standard path faster: a standard quote in days versus weeks for a special converts sellers without a memo.','The behavioral part starts before One Config completes; quote discipline alone moves the number.']},
+  {t:'Gate the exceptions',pts:['Every deviation needs a named PM approval; engineering saying no to sales never holds.','Every special carries its real engineering cost in the price; the customer funds the ETO.','Recurring deviations feed back as catalog candidates; the standard improves instead of fossilizing.']},
+  {t:'PM owns the catalog',pts:['Commercial authority over what is offered, retired (FIFO) and added.','PM decides earlier what the company sells (direction set 17 Dec).','Strongest argument for PM formally inside program governance with a SteerCo seat.']}],
+ ind:['Adoption per order','ETO/CTO mix (60/40 to 40/60)','Free-text lines per quote','Deviation requests'],
+ risk:'Gamed adoption: orders reclassified standard by widening the definition. Read adoption together with free-text lines, which nobody can redefine. Sales will say customers demand special; do not argue, price it.'},
+{id:5,slug:'engineer-less',t:'Engineer less',tag:'Reuse, generated code, no rework',col:'coral',own:'Program lead (interim), to platform owners',
+ intro:'Where the loop pays: fewer hours per deal because the deal starts from modules, not from a blank page.',
+ levers:[
+  {t:'Reuse by default',pts:['Order execution starts from the configured family model; new design is the exception that needs a reason.','Proof point in hand: Pasteurizer modularization, <b>minus 46% engineering hours</b>.','Reuse rate tracked per site and family through the engineering scorecard.']},
+  {t:'Generate the code',pts:['Automation 4.0: modular SCL blocks, HMI and PLC generated from configuration on Zenon.','Gatti business case: capacity release ~2.45M euro per year gross once mature.','AI-assisted generation (vibe coding layer) compounds this once the knowledge backbone is in place.']},
+  {t:'Kill the rework',pts:['ECO burn-down and monthly reason trends (weekly ECO report, Nion/Roos extraction).','Late-changes tracking and IE rework rates (Bowen/Bertani template) as the error currency.','Frozen interfaces are the structural fix; the ECO mix is the evidence it works.']},
+  {t:'Build less per order (IE and suppliers)',pts:['Assembly hours per module baselined like engineering hours; standard work per module in the factories.','Modules arrive <b>pre-tested</b> from suppliers; sites do integration, not fabrication; quality gates move upstream.','Supplier price per module tracked over time: the learning-curve test. A supplier building the same frozen module twenty times quotes differently than twenty one-offs.','Direct line to the KPI: outsourced assembly is COGS, and the cost-share KPI steers on equipment COGS.']},
+  {t:'Right-size verification',pts:['Test and validate once per module, not once per order; qualification carries across configurations.','Zenon qualification (Mar-Apr 2027) as the template for module-level qualification.']}],
+ ind:['Hours per configuration','Reuse rate','ECO per order','Capacity released (h)','Assembly hours per module','Supplier price per module (trend)','Kit completeness on arrival'],
+ risk:'Capacity released but not captured: hours saved refilled by unpriced specials. The gate in station 4 and the workforce plan in station 6 convert saved hours into money.'},
+{id:6,slug:'equip-staff',t:'Equip and staff',tag:'AI tools, skills, footprint',col:'coral',own:'I. Chaume (people) + M. Ollari / M. Nistor (digital)',
+ intro:'What an engineer needs to do the work the loop leaves them. Two threads deliberately held together so the split question gets decided, not ignored.',
+ levers:[
+  {t:'Digital: one PLM and CAD base',pts:['PLM and CAD harmonization (3.3, Porcari): SLS migration 15 Jan to 1 Feb, go-live 1 Feb, SAP data update 1-26 Feb, trainings Pune 11 Jan and SLS 25 Jan.','VDI confirmed available, risk closed; Corcelles preliminary gap analysis in progress, included in VDI tests.','SolidWorks and Autodesk CAD update effort sized for the 2027 Go-No-Go.']},
+  {t:'Digital: knowledge backbone and AI agents',pts:['Knowledge backbone on the taxonomy; reuse of Ollari\u2019s EVO AI assistant work.','Agent layer, vibe-coding approach: GitHub plus Copilot or Claude; MCP for SolidWorks exists, SAP ECC6 via CSV and API to examine, Microsoft and PowerBI with IT.','Outputs: SCL blocks, STEP. Guardrails: IT security and backend skills.','Young-talent AI team funded (17 Dec), aligned with Michael Nistor\u2019s IT path; AI route chosen over waiting for full PLM maturity.']},
+  {t:'People: skills and competitiveness',pts:['Competitive Engineering workstream (3.1, Chaume): ready to launch, pre-read circulated 5 Dec; skills framework rollout.','3x3 workforce logic: internal versus external, EU, India, China; roughly half externals today.','Workforce plan under program governance (17 Dec): minus 5M euro R&D budget context, legal cases handled with care.','Matteo Pulli has signed; integration brief to assign (taxonomy integration is the proposed fit).']},
+  {t:'People: footprint and hubs',pts:['Load balanced across the seven sites (Parma, Octeville, Corcelles, Mantova, Verona, Pune, Saint Laurent) by discipline, not by habit.','Pune and the India hub capacity tied to the standardized work the loop creates: standard work travels, ETO does not.','Supplier qualification <b>per module</b>, not per order; joint supplier development with Sourcing (Picca); digital work instructions flowing from the backbone.','IP frame before the first module package goes out: confidentiality and design rights on industrialization files, reviewed with Legal (Carling).']}],
+ ind:['Cost per hour','Internal/external mix','AI-assisted task share','Skills coverage vs framework'],
+ risk:'The open design question: split this station into a digital workstream and a people workstream, or keep one owner for the pair. To decide at restructure.'}];
+
+const RC={
+ 1:{a:'S. Lorange',r:'Platform owners, discipline leads',c:'M. Porcari (PLM), G. Gatti (A4.0), IE leads, key suppliers',i:'Sites, PMO'},
+ 2:{a:'J. Priante (PM)',r:'Engineering teams (Lorange)',c:'Sales regions, Sourcing (P. Picca)',i:'Finance, SteerCo'},
+ 3:{a:'S. Lorange',r:'One Config project team, M. Porcari (data)',c:'IT (M. Nistor), G. Gatti (HMI/PLC)',i:'Sales, PM'},
+ 4:{a:'J. Priante (PM)',r:'Sales regions (Mondini, Smith, de Barros)',c:'S. Lorange (feasibility), A. Mazzoni (pricing)',i:'SteerCo'},
+ 5:{a:'Program lead (interim, to platform owners)',r:'Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)',c:'Discipline leads, P. Picca (module supply), IE leads',i:'Finance, PMO'},
+ 6:{a:'I. Chaume',r:'M. Ollari (digital), HR and training',c:'M. Nistor (IT), D. Kumar (HR group)',i:'Sites'}};
+const ADK={
+ 1:{who:'Design engineers and architects',crit:'Knowledge and Ability',note:'MBSE and interface thinking are new skills, not new slides. Train the two pilot teams by doing; the pilots are the classroom. Reinforcement: the freeze governance itself, an interface change needs a judge, so the method cannot quietly lapse.'},
+ 2:{who:'Product Management and the sites defending their variants',crit:'Desire',note:'Retirement feels like loss; every site has a variant it loves. Build desire by making wins visible: each killed variant becomes supplier volume and a frame-agreement price. Reinforcement: FIFO applied every quarter with PM sign-off, no silent exceptions.'},
+ 3:{who:'Configit modelers, engineering, sales ops',crit:'Knowledge',note:'A new toolchain end to end. Family 1 is the teaching project; document as you build. Reinforcement: once a family is live, the legacy quoting path closes for it, no parallel running beyond the validation window.'},
+ 4:{who:'The sales force and regional management',crit:'Desire and Reinforcement',note:'Awareness campaigns do not change quoting behavior; speed does. Desire comes from the standard quote being faster for the seller personally. Reinforcement is the hard part: adoption in sales reviews and incentives, and the PM deviation gate making the special path visibly slower.'},
+ 5:{who:'Engineers whose professional identity is designing new things',crit:'Desire',note:'Reuse can feel like demotion, and the workforce context makes this sensitive. The message must be capacity freed for platform work, delivered carefully with HR. Celebrate reuse wins (the pasteurizer story) as engineering achievements. Reinforcement: reuse rate in the scorecard, hours per configuration trending.'},
+ 6:{who:'Everyone: engineers, IE, factories, key suppliers',crit:'Ability',note:'The CE skills framework is the Knowledge-to-Ability engine; assessments make gaps visible without blame. For suppliers, awareness and ability travel together: qualification per module is also their training. Reinforcement: the 3x3 mix review and the skills coverage KPI.'}};
+const TL={
+ 1:{p:['Taxonomy signed for pilot families; 2 MBSE pilots running (EvoBlow Next, Evofill PET Next)','Pilot models complete; interfaces frozen on the two families; one method validated','Method rolled out to 2 more families'],k:'4 families under frozen interfaces by Jun 28'},
+ 2:{p:['FIFO rule live; kill list per family with PM sign-off','First retirement wave executed; range roadmaps agreed with PM','Ranges completed on pilot families'],k:'80% of tender lines answerable from the catalog by Jun 28'},
+ 3:{p:['One Config set up as a real project; Zenon qualified (Mar-Apr 27); config-map export test','Family 1 live quote-to-eBOM','Families 2-3 live; PLC/HMI code generated on new orders'],k:'1 family configurable end to end by Dec 27, 3 by Jun 28'},
+ 4:{p:['Adoption definition fixed in writing; baseline measured; SmartQuote guardrails on','PM deviation gate live; specials priced at real engineering cost','Adoption ramp on configured families'],k:'ETO/CTO mix from 60/40 today to 40/60 by 2028 (official)'},
+ 5:{p:['Baseline hours per configuration per family; ECO reason mix baseline','First generated PLC/HMI in production; reuse wins replicated beyond the pasteurizer','Capacity release visible per site, converted with Finance'],k:'-30% hours per configuration on pilot families by Jun 28 (pasteurizer proved -46%)'},
+ 6:{p:['SLS live (Feb); CE launched; AI young-talent team staffed','KM backbone v1 on the taxonomy; first agents (SolidWorks MCP, SAP ECC6 test); skills rollout','CAD Go-No-Go executed; hub load shift per 3x3'],k:'100% of engineers assessed vs the skills framework by Dec 27; 3x3 mix on target Jun 28'}};
+const HUB={own:'Program lead + A. Mazzoni + J.E. Vasquez',
+ blocks:[
+  {t:'The three lagging KPIs',pts:['<b>Engineering cost share</b>: steer on equipment COGS, report on sales. Aligned with Finance, closed.','<b>Adoption of the standard</b>: ambition 100% of orders configured from the catalog (17 Dec SteerCo).','<b>ETO/CTO mix</b>: 60/40 today, target 40/60 by 2028 (official). Earlier deck figures (71/29 to 50/50) are superseded and must be corrected where they still appear.']},
+  {t:'The four currencies of productivity',pts:['<b>Hours per deal</b>: engineering hours per configuration, by family.','<b>Cost per hour</b>: internal/external mix, EU, India, China footprint.','<b>Errors avoided</b>: design changes, ECO burn-down, COPQ, IE rework rates.','<b>Capacity redeployed</b>: released hours fund platform work or come out as cost.']},
+  {t:'Governance and reporting',pts:['Monthly SteerCo (Hoepman chair); reporting reformat agreed for February: outcome stories, not activity lists.','Replace the standing blockers slide with program operating rules; escalate by exception.','Savings tracked with Finance: 0.93M secured 2026, 2.9M identified 2027, 4.4M potential.','<b>Platform owners</b>, one per machine family, are the keystone role holding the loop together: architecture, module plan and reuse promise end to end (see Owners and structure).','Open structural question: Product Management formally inside the program, with a SteerCo seat.']}]};
+
+const KPI=[
+ {v:'0.93M\u20AC',l:'Savings secured 2026',n:'Validated with Finance'},
+ {v:'2.9M\u20AC',l:'Identified 2027',n:'Action plans attached'},
+ {v:'4.4M\u20AC',l:'Potential pipeline',n:'To be converted'},
+ {v:'-46%',l:'Pasteurizer eng. hours',n:'Modularization proof point'},
+ {v:'~2.45M\u20AC/yr',l:'A4.0 capacity effect',n:'Gatti case, gross, mature'},
+ {v:'100%',l:'Adoption ambition',n:'Stated 17 Dec SteerCo'},
+ {v:'60/40 \u2192 40/60',l:'ETO/CTO mix by 2028',n:'Official target; supersedes 71/29 \u2192 50/50 in earlier decks'}];
+
+function dot(c){return `<span class="d" style="background:${C[c].c}"></span>`}
+function nav(){
+ document.getElementById('stnav').innerHTML=S.map(s=>`<a class="nl" data-r="s${s.id}" href="#/station/${s.slug}">${dot(s.col)}<span class="n">${s.id}</span>${s.t}</a>`).join('');
+}
+function setActive(r){document.querySelectorAll('.nl').forEach(a=>a.classList.toggle('on',a.dataset.r===r));document.querySelector('.side').classList.remove('open');}
+
+function loopSVG(){
+ const b=(x,y,s)=>`<g class="svgnode" onclick="location.hash='#/station/${s.slug}'">
+  <rect x="${x}" y="${y}" width="200" height="58" rx="12" fill="${C[s.col].bg}" stroke="${C[s.col].c}" stroke-width="1.2"/>
+  <text x="${x+100}" y="${y+24}" text-anchor="middle" font-size="13.5" font-weight="600" fill="${C[s.col].dk}">${s.id}. ${s.t}</text>
+  <text x="${x+100}" y="${y+43}" text-anchor="middle" font-size="11" fill="${C[s.col].c}">${s.tag.split(',')[0]}</text></g>`;
+ return `<svg viewBox="0 0 800 380" role="img" aria-label="Six stations around the productivity hub">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g class="svgnode" onclick="location.hash='#/scoreboard'">
+  <rect x="300" y="155" width="200" height="70" rx="14" fill="var(--soft)" stroke="var(--mut)" stroke-width="1"/>
+  <text x="400" y="185" text-anchor="middle" font-size="14" font-weight="650" fill="var(--ink)">Engineering productivity</text>
+  <text x="400" y="205" text-anchor="middle" font-size="11" fill="var(--mut)">3 KPIs, 4 currencies</text></g>
+ ${b(30,30,S[0])}${b(300,30,S[1])}${b(570,30,S[2])}
+ ${b(570,290,S[3])}${b(300,290,S[4])}${b(30,290,S[5])}
+ <line x1="232" y1="59" x2="296" y2="59" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ <line x1="502" y1="59" x2="566" y2="59" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ <line x1="670" y1="90" x2="670" y2="286" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ <line x1="566" y1="319" x2="504" y2="319" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ <line x1="296" y1="319" x2="234" y2="319" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ <line x1="130" y1="286" x2="130" y2="92" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ah)"/>
+ </svg>`;
+}
+
+function home(){
+ return `
+ <h1>Modularization and standardization, run as one loop</h1>
+ <p class="lead">Define the product once, clean what exists, make it configurable, sell it, engineer less per order, and re-equip the team with what the loop frees up. Each station feeds the next; the hub proves it in three KPIs. Working draft for the February restructure, December 2026.</p>
+ <div class="card" style="padding:26px 22px 16px">${loopSVG()}</div>
+ <h2>The six stations</h2>
+ <div class="grid g2">
+ ${S.map(s=>`<a class="card stcard" style="border-top-color:${C[s.col].c}" href="#/station/${s.slug}">
+   <div class="num">STATION ${s.id} · ${C[s.col].name.toUpperCase()}</div>
+   <h3>${s.t}</h3><p>${s.tag}</p>
+   <span class="pill" style="background:${C[s.col].bg};color:${C[s.col].dk}">A: ${RC[s.id].a}</span></a>`).join('')}
+ </div>
+ <h2>The hub: proof and governance</h2>
+ <div class="grid g2">
+ ${HUB.blocks.map(b=>`<div class="card"><h3>${b.t}</h3><ul>${b.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}
+ </div>
+ <div class="risk"><b>Risk to watch</b>Ops-reporting drift: the program becoming a status machine. If a slide reports activity instead of a moved indicator, cut the slide.</div>`;
+}
+
+function station(slug){
+ const i=S.findIndex(x=>x.slug===slug); if(i<0) return home();
+ const s=S[i], prev=S[(i+5)%6], next=S[(i+1)%6], col=C[s.col];
+ return `<p class="crumb"><a href="#/">Overview</a> / Station ${s.id}</p>
+ <div class="hero" style="background:${col.bg}">
+  <div class="kick" style="color:${col.dk}">Sustainable Excellence Program #3 · Station ${s.id} · ${col.name}</div>
+  <h1 style="color:${col.dk}">${s.t}</h1>
+  <span class="pill" style="background:var(--panel);color:${col.dk}">Single owner, accountable (A): ${RC[s.id].a}</span>
+  <p style="color:${col.dk}">${s.intro}</p>
+ </div>
+ <h2>The levers</h2>
+ <div class="grid g2">
+ ${s.levers.map(l=>`<div class="card"><h3><span class="d" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:${col.c}"></span>${l.t}</h3><ul>${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}
+ </div>
+ <h2>Leading indicators</h2>
+ <div class="chips">${s.ind.map(x=>`<span class="chip kpi">${x}</span>`).join('')}</div>
+ <h2>18-month timeline (Jan 27 to Jun 28)</h2>
+ <div class="grid g3"><div class="card"><h3>H1 2027</h3><ul><li>${TL[s.id].p[0]}</li></ul></div><div class="card"><h3>H2 2027</h3><ul><li>${TL[s.id].p[1]}</li></ul></div><div class="card"><h3>H1 2028</h3><ul><li>${TL[s.id].p[2]}</li></ul></div></div>
+ <div class="chips" style="margin-top:10px"><span class="chip kpi">Key KPI value: ${TL[s.id].k}</span></div>
+ <h2>RACI</h2>\n <div class="grid g3"><div class="card"><h3>A \u00b7 Accountable</h3><ul><li>${RC[s.id].a}</li></ul></div><div class="card"><h3>R \u00b7 Responsible</h3><ul><li>${RC[s.id].r}</li></ul></div><div class="card"><h3>C \u00b7 Consulted</h3><ul><li>${RC[s.id].c}</li></ul></div><div class="card"><h3>I \u00b7 Informed</h3><ul><li>${RC[s.id].i}</li></ul></div></div>\n <div class="risk"><b>Risk to watch</b>${s.risk}</div>
+ <div class="pn">
+  <a href="#/station/${prev.slug}"><div class="lab">\u2190 Previous in the loop</div><div class="t">${prev.id}. ${prev.t}</div></a>
+  <a class="next" href="#/station/${next.slug}"><div class="lab">Feeds into \u2192</div><div class="t">${next.id}. ${next.t}</div></a>
+ </div>`;
+}
+
+function score(){
+ return `<p class="crumb"><a href="#/">Overview</a> / Scoreboard</p>
+ <h1>Scoreboard</h1>
+ <p class="lead">The hub owns the lagging proof; each station owns its leading indicators. Figures as stated in SteerCo materials and sessions through 17 Dec 2026.</p>
+ <div class="grid g3">
+ ${KPI.map(k=>`<div class="card"><div class="kv"><span class="big">${k.v}</span></div><div style="font-weight:600;font-size:13.5px;margin-top:2px">${k.l}${k.flag?` <span class="flag">${k.flag}</span>`:''}</div><div class="note">${k.n}</div></div>`).join('')}
+ </div>
+ <h2>Leading indicators by station</h2>
+ <table><tr><th style="width:34%">Station</th><th>Indicators</th></tr>
+ ${S.map(s=>`<tr><td><a href="#/station/${s.slug}" style="font-weight:600;color:${C[s.col].c}">${s.id}. ${s.t}</a></td><td>${s.ind.join(' · ')}</td></tr>`).join('')}
+ </table>
+ <h2>How to read them together</h2>
+ <div class="grid g2">
+ <div class="card"><h3>Honest pairs</h3><ul><li>Adoption read with free-text lines per quote, which nobody can redefine.</li><li>Frozen interfaces read with the ECO reason mix: if definitions hold, cross-boundary changes fall through 2027.</li><li>Capacity released read with the workforce plan: released but uncaptured hours are not savings.</li></ul></div>
+ <div class="card"><h3>Open reconciliations</h3><ul><li>ETO/CTO settled at 60/40 today to 40/60 by 2028; earlier decks still showing 71/29 to 50/50 to be corrected at next touch.</li><li>Adoption definition: what counts as "configured from the catalog", fixed in writing before the KPI goes live.</li></ul></div>
+ </div>`;
+}
+
+function owners(){
+ const rows=[
+  ['Hub, proof and governance','Program lead','J.E. Vasquez (PMO)','A. Mazzoni (Finance)','K. Hoepman, GLT'],
+  ['Platform owners (appointment)','Program lead','Platform owners once named','I. Chaume (skills), sites (capacity)','SteerCo'],
+  ['1. Define once','S. Lorange','Platform owners, discipline leads','M. Porcari (PLM), G. Gatti (A4.0), IE leads, key suppliers','Sites, PMO'],
+  ['2. Clean the portfolio','J. Priante (PM)','Engineering teams (Lorange)','Sales regions, Sourcing (P. Picca)','Finance, SteerCo'],
+  ['3. Configure the offer','S. Lorange','One Config project team, M. Porcari (data)','IT (M. Nistor), G. Gatti (HMI/PLC)','Sales, PM'],
+  ['4. Sell what we have','J. Priante (PM)','Sales regions (Mondini, Smith, de Barros)','S. Lorange (feasibility), A. Mazzoni (pricing)','SteerCo'],
+  ['5. Engineer less','Program lead (interim, to platform owners)','Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)','Discipline leads, P. Picca (module supply), IE leads','Finance, PMO'],
+  ['6. Equip and staff','I. Chaume','M. Ollari (digital), HR and training','M. Nistor (IT), D. Kumar (HR group)','Sites']];
+ return `<p class="crumb"><a href="#/">Overview</a> / Owners and structure</p>
+ <h1>Owners and structure</h1>
+ <p class="lead">One single accountable owner (A) per item, then RACI. All of it a proposal for the restructure discussion unless already agreed. The mapping from today\u2019s 3.x workstreams to the loop is deliberate: nothing is dropped, everything is re-pointed at an outcome.</p>
+ <table><tr><th>Item</th><th>A \u00b7 single owner</th><th>R \u00b7 does the work</th><th>C \u00b7 consulted</th><th>I \u00b7 informed</th></tr>
+ ${rows.map(r=>`<tr><td style="font-weight:600">${r[0]}</td><td style="font-weight:600;color:var(--purple)">${r[1]}</td><td>${r[2]}</td><td style="color:var(--mut)">${r[3]}</td><td style="color:var(--mut)">${r[4]}</td></tr>`).join('')}
+ </table>
+ <h2>The platform owner, the keystone role</h2>
+ <div class="card"><ul>
+ <li><b>One per machine family</b> (EvoBlow, Evofill, end-of-line families...), accountable end to end for the family\u2019s architecture, module plan and reuse promise. The single throat to choke when the loop stalls for that family.</li>
+ <li><b>Station 1</b>: owns the family\u2019s MBSE model and signs off every interface change; module owners report to them on architecture.</li>
+ <li><b>Station 2</b>: proposes retirements and range completions to PM; the FIFO rule is executed family by family through them.</li>
+ <li><b>Station 3</b>: owns the content of the family\u2019s configuration model; Configit modelers build what the platform owner has defined, never the reverse.</li>
+ <li><b>Station 4</b>: technical arbiter on deviation requests; tells PM what a special really costs before PM prices it.</li>
+ <li><b>Station 5</b>: accountable for the family\u2019s reuse rate and hours per configuration; the pasteurizer minus 46% is what success looks like per family.</li>
+ <li><b>Profile</b>: senior architect with cross-site authority, part of the Define once governance; a role, with dedicated time, not a side job. Staffing them is a restructure decision with Chaume (skills) and the sites (capacity).</li>
+ </ul></div>
+ <h2>Where the tools land</h2>
+ <table><tr><th>Tool</th><th>Station</th><th>Role</th></tr>
+ <tr><td style="font-weight:600">SmartQuote, Configit, One Touch, eBuild</td><td>3. Configure the offer</td><td>The product configuration backbone, quote to P-BOM</td></tr>
+ <tr><td style="font-weight:600">One Planner</td><td>6. Equip and staff + Hub</td><td>Engineering capacity and load planning across the seven sites; feeds hours per deal and capacity redeployed</td></tr>
+ <tr><td style="font-weight:600">PLM (SLS), CAD, VDI</td><td>6. Equip and staff (digital)</td><td>One harmonized design base, 3.3</td></tr>
+ <tr><td style="font-weight:600">SAP ECC6</td><td>3 + 1</td><td>P-BOM and material master; parts level of the taxonomy</td></tr>
+ <tr><td style="font-weight:600">Zenon, SCL libraries</td><td>5. Engineer less</td><td>Generated HMI and PLC code</td></tr>
+ <tr><td style="font-weight:600">GitHub, Copilot or Claude, MCPs, PowerBI</td><td>6. Equip and staff (digital)</td><td>Agent layer and reporting, with IT guardrails</td></tr>
+ <tr><td style="font-weight:600">Supplier build packages (P-BOM, instructions, kits)</td><td>3 + 5</td><td>Generated per module from One Config; what key assembly suppliers consume</td></tr>
+ <tr><td style="font-weight:600">ECO weekly extraction</td><td>5 + Hub</td><td>Rework evidence, reason trends</td></tr>
+ </table>
+ <h2>Where today\u2019s 3.x workstreams land</h2>
+ <div class="grid g2">
+ <div class="card"><h3>3.1 Competitive Engineering</h3><ul><li>People thread of station 6, plus the skills framework feeding every station\u2019s capability needs.</li></ul></div>
+ <div class="card"><h3>3.2 Modularization (mech, A4.0/HMI)</h3><ul><li>Definitions in station 1, execution and code generation in station 5, streams in station 3.</li></ul></div>
+ <div class="card"><h3>3.3 PLM and CAD harmonization</h3><ul><li>Digital thread of station 6, plus taxonomy encoding in station 1.</li></ul></div>
+ <div class="card"><h3>3.4 One Config, KM and AI</h3><ul><li>One Config becomes station 3\u2019s backbone; KM and AI the digital thread of station 6, consuming station 1\u2019s taxonomy.</li></ul></div>
+ </div>
+ <h2>Open structural decisions</h2>
+ <div class="card"><ul>
+ <li>Appoint the platform owners: which families first, who, and how much dedicated time. Station 5 accountability transfers to them family by family; until then it sits interim with the program lead.</li>
+ <li>Product Management formally inside the program, with a SteerCo seat (Priante or Durand).</li>
+ <li>Split station 6 into digital and people workstreams, or keep one owner for the pair.</li>
+ <li>Can the 3.x PMO numbering be re-cut, or must the loop map onto the existing codes.</li>
+ <li>Yearly ETO/CTO milestones on the 60/40 to 40/60 path, agreed with Finance.</li></ul></div>`;
+}
+
+
+
+
+function timeline(){
+ return `<p class="crumb"><a href="#/">Overview</a> / 18-month timeline</p>
+ <h1>Complete program view, January 2027 to June 2028</h1>
+ <p class="lead">All six stations on one line of sight: three half-year phases, one key KPI value each, and the change-management note (ADKAR) naming who has to change and which letter is critical. Anchored dates are existing commitments; KPI values are proposals pending SteerCo validation.</p>
+ ${S.map(s=>{const col=C[s.col];return `
+ <div class="hero" style="background:${col.bg};padding:16px 20px;margin:0 0 10px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+   <span style="font-weight:650;font-size:16px;color:${col.dk}"><a href="#/station/${s.slug}" style="color:inherit">${s.id}. ${s.t}</a></span>
+   <span class="pill" style="background:var(--panel);color:${col.dk}">A: ${RC[s.id].a}</span>
+  </div>
+ </div>
+ <div class="grid g3" style="margin:0 0 10px">
+  <div class="card"><h3>H1 2027</h3><ul><li>${TL[s.id].p[0]}</li></ul></div>
+  <div class="card"><h3>H2 2027</h3><ul><li>${TL[s.id].p[1]}</li></ul></div>
+  <div class="card"><h3>H1 2028</h3><ul><li>${TL[s.id].p[2]}</li></ul></div>
+ </div>
+ <div class="chips" style="margin:0 0 10px"><span class="chip kpi">Key KPI value: ${TL[s.id].k}</span></div>
+ <div class="card" style="border-left:3px solid var(--purple);border-radius:0 12px 12px 0;margin:0 0 26px">
+  <h3>Change management (ADKAR)</h3>
+  <p style="margin:4px 0 2px;font-size:13px;color:var(--mut)">Who changes: ${ADK[s.id].who} · Critical letter: <b>${ADK[s.id].crit}</b></p>
+  <p style="margin:6px 0 0;font-size:13.5px">${ADK[s.id].note}</p>
+ </div>`;}).join('')}
+ <h2>Hub, running across all 18 months</h2>
+ <div class="card"><ul>
+ <li>Savings: 2.9M euro identified converted to secured during 2027; 4.4M pipeline converting from 2028; tracked with Finance unchanged.</li>
+ <li>ETO/CTO mix 60/40 to 40/60 by 2028 (official); yearly milestones to agree with Finance.</li>
+ <li>Change reinforcement at program level: the reporting format itself. Every month each station answers "which indicator moved" in one line; that question, asked consistently, is the ADKAR R for the whole program.</li>
+ </ul></div>`;
+}
+function search(q){
+ q=q.toLowerCase();
+ const hits=[];
+ S.forEach(s=>{s.levers.forEach(l=>{l.pts.forEach(p=>{const txt=p.replace(/<[^>]+>/g,'');
+  if((l.t+' '+txt).toLowerCase().includes(q)) hits.push({s,l:l.t,txt});});});
+  if(s.ind.join(' ').toLowerCase().includes(q)) hits.push({s,l:'Leading indicators',txt:s.ind.join(' · ')});});
+ HUB.blocks.forEach(b=>b.pts.forEach(p=>{const txt=p.replace(/<[^>]+>/g,'');
+  if((b.t+' '+txt).toLowerCase().includes(q)) hits.push({s:null,l:b.t,txt});}));
+ const hl=t=>t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');
+ return `<p class="crumb"><a href="#/">Overview</a> / Search</p>
+ <h1>Results for "${q}"</h1>
+ <p class="lead">${hits.length} match${hits.length===1?'':'es'} across the map.</p>
+ <div class="res">
+ ${hits.map(h=>`<a href="${h.s?'#/station/'+h.s.slug:'#/'}"><div class="where">${h.s?h.s.id+'. '+h.s.t:'Hub'} · ${h.l}</div><div>${hl(h.txt)}</div></a>`).join('')||'<p class="lead">Nothing found. Try Zenon, FIFO, taxonomy, Pulli, adoption, VDI.</p>'}
+ </div>`;
+}
+
+function render(){
+ const h=location.hash||'#/'; const p=document.getElementById('page');
+ let html, r='home';
+ if(h.startsWith('#/station/')){const slug=h.split('/')[2];const s=S.find(x=>x.slug===slug);html=station(slug);r=s?'s'+s.id:'home';}
+ else if(h==='#/scoreboard'){html=score();r='score';}
+ else if(h==='#/owners'){html=owners();r='owners';}
+ else if(h==='#/timeline'){html=timeline();r='tl';}
+ else if(h.startsWith('#/search/')){html=search(decodeURIComponent(h.split('/')[2]||''));r='';}
+ else html=home();
+ p.innerHTML=`<div class="fade"><div class="progbig">Sustainable Excellence <span>Program #3</span></div>${html}</div>`; setActive(r); window.scrollTo(0,0);
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.hash='#/search/'+encodeURIComponent(e.target.value.trim());});
+window.addEventListener('hashchange',render);
+nav(); render();
+</script>
+</body>
+</html>
